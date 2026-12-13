@@ -1,8 +1,8 @@
-# SAAD-SR Dataset
+# SAAD-SR Altitude-Aware Aerial Object Detection Benchmark
 
 This repository contains the official dataset and benchmark utilities for the paper:
 
-**SAAD-SR: A Scale-Aware Aerial Benchmark for Learning Robust Object Representations Under UAV-Induced Scale Shifts**
+**SAAD-SR: SAAD-SR: A Multi-Altitude Aerial Object Detection Benchmark Evaluated Using a Scale-Aware Distillation Detector**
 
 SAAD-SR is designed to evaluate object detection robustness in aerial scenarios with altitude-induced scale variation and environmental diversity. The dataset includes:
 
@@ -14,17 +14,62 @@ SAAD-SR is designed to evaluate object detection robustness in aerial scenarios 
 
 ---
 ## SAD-SR dataset 
-samples from SAAD-SR dataset
-![GUI](assests/4.jpg)
+- Samples from SAAD-SR dataset based YOLO-SR results
+![GUI](assets/sample.png)
 
 ## 🔗 Dataset Download
-
-> 📦 https://o365kumoh-my.sharepoint.com/:f:/g/personal/20235042_office_kumoh_ac_kr/EoXZxDtJkBdHhRIYjvfcpqcBRfdlChTHF58JCcEWpULuzA?e=Nv8pWS
+- SAAD-SR Dataset to train YOLO-SR
+> 📦 https://o365kumoh-my.sharepoint.com/:u:/g/personal/20235042_office_kumoh_ac_kr/IQDpQnICljhYSrdJC2QzmZaIAVmZA06JtqojfvFsmTvIIAc?e=fiDZi6
+- SAAD-SR Dataset to train baseline
+> 📦 https://o365kumoh-my.sharepoint.com/:u:/g/personal/20235042_office_kumoh_ac_kr/IQBJe5UxX3VNRIpI7boQRPqHAREAKlN1QIcf_M6ZtAoaECM?e=ids7TY 
 ## 💾 Trained Models
-
-> 🧠 http://192.168.63.98:5000/sharing/6MiDeGJ5c
-
+- Trained weigh files including YOLO-SR and base_line models 
+> 🧠 https://o365kumoh-my.sharepoint.com/:u:/g/personal/20235042_office_kumoh_ac_kr/IQCPNWRooh-7SYK_lKwhXoBrAaL-wH59WjFpgIwRIhmDiNM?e=LaifnY
 ---
+
+
+## SAAD-SR dataset structure
+```bash
+
+SAAD-SR/
+├── 15m/
+│   ├── train/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── val/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── test/
+│   │   ├── images/
+│   │   └── labels/
+│   └── 15m.yaml
+│
+├── 25m/
+│   ├── train/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── val/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── test/
+│   │   ├── images/
+│   │   └── labels/
+│   └── 25m.yaml
+│
+├── 45m/
+│   ├── train/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── val/
+│   │   ├── images/
+│   │   └── labels/
+│   ├── test/
+│   │   ├── images/
+│   │   └── labels/
+│   └── 45m.yaml
+│
+└── classes.yaml   # Defines all SAAD-SR class names
+```
 
 ## Repository Structure
 
@@ -52,9 +97,55 @@ python3 data.py --video_dir path/to/videos --out_dir dataset/images --fps 1
 ```
 ## 2. Generate Labels with Pretrained Weights
 ```bash
-python3 annotator.py --image_dir dataset/images --out_dir dataset/labels --weights models/yolov8-sr.pt
+python3 Annotator.py --image_dir dataset/images --out_dir dataset/labels --weights models/yolov8-sr.pt
 
 ```
+
+## Full-Dataset Performance Comparison on SAAD-SR
+
+| **Model**       | **Precision** | **Recall** | **F1-Score** | **mAP@50** |
+|-----------------|---------------|------------|--------------|------------|
+| Leaf-YOLO       | 0.516         | 0.750      | 0.540        | 0.713      |
+| RT-DETR         | 0.635         | 0.860      | 0.640        | 0.622      |
+| UAV-DETR-RS50   | 0.795         | 0.594      | 0.680        | 0.627      |
+| YOLOv8x         | 0.620         | 0.730      | 0.630        | 0.611      |
+| YOLOv9c         | 0.642         | 0.840      | 0.630        | 0.632      |
+| YOLO12l         | 0.641         | 0.750      | 0.640        | 0.664      |
+| YOLO11l         | 0.815         | 0.890      | 0.780        | 0.600      |
+| **YOLO-SR**     | **0.739**     | **0.860**  | **0.630**    | **0.658**  |
+
+
+
+## Inference Comparison Across Object Detection Models
+
+Inference comparison across object detection models in offline and onboard settings.
+
+| **Model** | **Image Size** | **Params (M)** | **FPS (Offline)** | **FPS (Onboard)** |
+|---|---:|---:|---:|---:|
+| YOLOv8x | 1024 | 68.2 | 11.40 | 2.70 |
+| YOLOv9s | 1024 | 7.2 | 40.10 | 3.38 |
+| YOLO11s | 1024 | 9.4 | 74.14 | 11.20 |
+| YOLO12s | 1024 | 9.2 | 39.11 | 7.82 |
+| RT-DETR-l | 1024 | 32.8 | 15.16 | 1.04 |
+| Leaf-YOLO | 1024 | 4.2 | 46.08 | 8.34 |
+| **YOLO-SR** | **1024** | **11.2** | **75.52** | **13.01** |
+
+
+
+
+## Altitude-Wise Performance (mAP@0.5), Mean (μ), Std (σ), and SRI Across SAAD-SR Altitude Tiers
+
+| **Model**        | **15m** | **25m** | **45m** | **μ**   | **σ**     | **SRI**   |
+|------------------|---------|---------|---------|---------|-----------|-----------|
+| YOLO11s          | 0.85    | 0.90    | 0.88    | 0.87    | 0.0192    | 0.9782    |
+| YOLO12s          | 0.86    | 0.91    | 0.89    | 0.88    | 0.0202    | 0.9772    |
+| RT-DETRl         | 0.84    | 0.85    | 0.88    | 0.86    | 0.0138    | 0.9840    |
+| UAV-DETR-RS-50   | 0.83    | 0.90    | 0.79    | 0.84    | 0.0437    | 0.9481    |
+| YOLOv8x          | 0.85    | 0.89    | 0.87    | 0.87    | 0.0169    | 0.9807    |
+| YOLOv9c          | 0.87    | 0.91    | 0.84    | 0.87    | 0.0290    | 0.9670    |
+| **YOLO-SR**      | **0.84** | **0.89** | **0.87** | **0.87** | **0.0188** | **0.9785** |
+
+
 
 ## Launches an interactive labeling tool:
 
@@ -67,11 +158,11 @@ python3 annotator.py --image_dir dataset/images --out_dir dataset/labels --weigh
 
 ## 3. Launch GUI for Label Correction
 ```bash
-python3 gui.py 
+python3 Annotator.py
 
 ```
 
-![GUI](assests/3.png)
+![GUI](assets/3.png)
 
 
 Launches an interactive labeling tool:
@@ -148,18 +239,3 @@ python3 YOLO-SR/SRI.py
 
 ```
 
-## 🧾 Citation
-
-If you use this dataset or benchmark in your research, please cite:
-
-> **Shin, Soo Young and Imad, Muhammad and Imad, Muhammad and Imad, Muhammad**,  
-> *Saad-SR: A Scale-Aware Aerial Benchmark for Learning Robust Object Representations Under UAV-Induced Scale Shifts.*  
-> Available at SSRN: [https://ssrn.com/abstract=5388579](https://ssrn.com/abstract=5388579)  
-> or [http://dx.doi.org/10.2139/ssrn.5388579](http://dx.doi.org/10.2139/ssrn.5388579)
-
-```bibtex
-@article{shin5388576saad,
-  title={Saad-Sr: A Scale-Aware Aerial Benchmark for Learning Robust Object Representations Under Uav-Induced Scale Shifts},
-  author={Shin, Soo Young and Imad, Muhammad},
-  journal={Available at SSRN 5388576}
-}
