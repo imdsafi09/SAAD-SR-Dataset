@@ -2,7 +2,9 @@
 
 This repository contains the official dataset and benchmark utilities for the paper:
 
-**SAAD-SR: SAAD-SR: A Multi-Altitude Aerial Object Detection Benchmark Evaluated Using a Scale-Aware Distillation Detector**
+> M. Imad and S. Y. Shin, "SAAD-SR: A multi-altitude aerial object detection benchmark evaluated using an altitude-conditioned distillation detector", *ISPRS Journal of Photogrammetry and Remote Sensing*, vol. 242, pp. 316–333, 2026. [ScienceDirect](https://www.sciencedirect.com/science/article/pii/S0924271626004478) | [doi:10.1016/j.isprsjprs.2026.09.006](https://doi.org/10.1016/j.isprsjprs.2026.09.006)
+
+If you use this work, please [cite it](#citation).
 
 SAAD-SR is designed to evaluate object detection robustness in aerial scenarios with altitude-induced scale variation and environmental diversity. The dataset includes:
 
@@ -239,3 +241,20 @@ python3 YOLO-SR/SRI.py
 
 ```
 
+## Citation
+
+If you use this dataset, the code or the models in your research, please cite:
+
+```bibtex
+@article{IMAD2026316,
+  title   = {{SAAD-SR}: A multi-altitude aerial object detection benchmark evaluated using an altitude-conditioned distillation detector},
+  author  = {Muhammad Imad and Soo Young Shin},
+  journal = {ISPRS Journal of Photogrammetry and Remote Sensing},
+  volume  = {242},
+  pages   = {316-333},
+  year    = {2026},
+  issn    = {0924-2716},
+  doi     = {10.1016/j.isprsjprs.2026.09.006},
+  url     = {https://www.sciencedirect.com/science/article/pii/S0924271626004478}
+}
+```
